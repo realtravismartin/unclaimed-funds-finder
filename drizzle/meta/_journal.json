@@ -15,6 +15,13 @@
       "when": 1761151967541,
       "tag": "0001_pretty_power_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1761152956793,
+      "tag": "0002_mixed_synch",
+      "breakpoints": true
     }
   ]
 }

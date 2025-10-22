@@ -119,6 +119,63 @@ export const appRouter = router({
       }),
   }),
 
+  notifications: router({
+    getActive: publicProcedure.query(async () => {
+      const allNotifications = await db.getActiveNotifications();
+      const now = new Date();
+      
+      // Filter by date range
+      return allNotifications.filter(notification => {
+        if (notification.startDate && new Date(notification.startDate) > now) return false;
+        if (notification.endDate && new Date(notification.endDate) < now) return false;
+        return true;
+      });
+    }),
+    getAll: adminProcedure.query(async () => {
+      return db.getAllNotifications();
+    }),
+    create: adminProcedure
+      .input(z.object({
+        title: z.string().min(1),
+        message: z.string().min(1),
+        type: z.enum(["info", "warning", "success", "error"]).default("info"),
+        link: z.string().optional(),
+        linkText: z.string().optional(),
+        active: z.boolean().default(true),
+        dismissible: z.boolean().default(true),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createNotification(input);
+        return { success: true };
+      }),
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        title: z.string().min(1).optional(),
+        message: z.string().min(1).optional(),
+        type: z.enum(["info", "warning", "success", "error"]).optional(),
+        link: z.string().optional(),
+        linkText: z.string().optional(),
+        active: z.boolean().optional(),
+        dismissible: z.boolean().optional(),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        await db.updateNotification(id, updates);
+        return { success: true };
+      }),
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteNotification(input.id);
+        return { success: true };
+      }),
+  }),
+
   contact: router({
     submit: publicProcedure
       .input(z.object({

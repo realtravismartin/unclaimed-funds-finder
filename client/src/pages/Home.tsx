@@ -7,6 +7,7 @@ import { APP_TITLE } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Search, DollarSign, Shield, TrendingUp, ArrowRight, MapPin } from "lucide-react";
+import { NotificationBanner } from "@/components/NotificationBanner";
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
@@ -24,22 +25,23 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      {/* Notification Banner */}
+      <NotificationBanner />
+      
       {/* Navigation */}
       <nav className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/">
-              <a className="text-2xl font-bold text-primary flex items-center gap-2">
-                <DollarSign className="h-7 w-7" />
-                {APP_TITLE}
-              </a>
+            <Link href="/" className="text-2xl font-bold text-primary flex items-center gap-2">
+              <DollarSign className="h-7 w-7" />
+              {APP_TITLE}
             </Link>
             <div className="flex items-center gap-6">
-              <Link href="/about"><a className="text-foreground/80 hover:text-foreground transition-colors">About</a></Link>
-              <Link href="/blog"><a className="text-foreground/80 hover:text-foreground transition-colors">Blog</a></Link>
-              <Link href="/contact"><a className="text-foreground/80 hover:text-foreground transition-colors">Contact</a></Link>
+              <Link href="/about" className="text-foreground/80 hover:text-foreground transition-colors">About</Link>
+              <Link href="/blog" className="text-foreground/80 hover:text-foreground transition-colors">Blog</Link>
+              <Link href="/contact" className="text-foreground/80 hover:text-foreground transition-colors">Contact</Link>
               {isAuthenticated && (
-                <Link href="/dashboard"><a className="text-foreground/80 hover:text-foreground transition-colors">Dashboard</a></Link>
+                <Link href="/dashboard" className="text-foreground/80 hover:text-foreground transition-colors">Dashboard</Link>
               )}
             </div>
           </div>
@@ -234,9 +236,9 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/about"><a className="text-muted-foreground hover:text-foreground">About Us</a></Link></li>
-                <li><Link href="/blog"><a className="text-muted-foreground hover:text-foreground">Blog</a></Link></li>
-                <li><Link href="/contact"><a className="text-muted-foreground hover:text-foreground">Contact</a></Link></li>
+                <li><Link href="/about" className="text-muted-foreground hover:text-foreground">About Us</Link></li>
+                <li><Link href="/blog" className="text-muted-foreground hover:text-foreground">Blog</Link></li>
+                <li><Link href="/contact" className="text-muted-foreground hover:text-foreground">Contact</Link></li>
               </ul>
             </div>
             <div>

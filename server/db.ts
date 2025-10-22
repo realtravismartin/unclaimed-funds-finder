@@ -1,6 +1,6 @@
 import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, blogPosts, InsertBlogPost, contactSubmissions, InsertContactSubmission, payments, InsertPayment } from "../drizzle/schema";
+import { InsertUser, users, blogPosts, InsertBlogPost, contactSubmissions, InsertContactSubmission, payments, InsertPayment, notifications, InsertNotification } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -193,5 +193,52 @@ export async function getUserPayments(userId: number) {
   if (!db) return [];
   
   return db.select().from(payments).where(eq(payments.userId, userId)).orderBy(desc(payments.createdAt));
+}
+
+// Notification queries
+export async function getActiveNotifications() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const now = new Date();
+  return db.select().from(notifications)
+    .where(eq(notifications.active, true))
+    .orderBy(desc(notifications.createdAt));
+}
+
+export async function getAllNotifications() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(notifications).orderBy(desc(notifications.createdAt));
+}
+
+export async function getNotificationById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(notifications).where(eq(notifications.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createNotification(notification: InsertNotification) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(notifications).values(notification);
+}
+
+export async function updateNotification(id: number, notification: Partial<InsertNotification>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(notifications).set(notification).where(eq(notifications.id, id));
+}
+
+export async function deleteNotification(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(notifications).where(eq(notifications.id, id));
 }
 
