@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1761151920069,
+      "tag": "0000_soft_captain_marvel",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1761151967541,
+      "tag": "0001_pretty_power_man",
+      "breakpoints": true
+    }
+  ]
 }
