@@ -153,6 +153,129 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section className="py-20 bg-gradient-to-br from-primary/5 to-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-4xl font-bold mb-4">Our Service Fees</h2>
+              <p className="text-xl text-primary font-semibold mb-2">No Charge if we fail to recover funds!</p>
+              <p className="text-muted-foreground">We only get paid when you get paid. Simple, transparent pricing.</p>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              {/* Tier 1 */}
+              <Card className="border-2 hover:border-primary/50 transition-all hover:shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <div className="mb-4">
+                    <div className="text-5xl font-bold text-primary mb-2">20%</div>
+                    <div className="text-sm text-muted-foreground">Commission Rate</div>
+                  </div>
+                  <CardTitle className="text-xl">Up to $1,000</CardTitle>
+                  <CardDescription className="text-base mt-2">
+                    For recovered funds up to $1,000
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $500 recovered = $100 fee</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $1,000 recovered = $200 fee</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Tier 2 */}
+              <Card className="border-2 border-primary shadow-lg transform md:scale-105 relative">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                  <span className="bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold">
+                    Most Popular
+                  </span>
+                </div>
+                <CardHeader className="text-center pb-4 pt-8">
+                  <div className="mb-4">
+                    <div className="text-5xl font-bold text-primary mb-2">18%</div>
+                    <div className="text-sm text-muted-foreground">Commission Rate</div>
+                  </div>
+                  <CardTitle className="text-xl">$1,000 - $1,900</CardTitle>
+                  <CardDescription className="text-base mt-2">
+                    For recovered funds between $1,000 and $1,900
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $1,200 recovered = $216 fee</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $1,500 recovered = $270 fee</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Tier 3 */}
+              <Card className="border-2 hover:border-primary/50 transition-all hover:shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <div className="mb-4">
+                    <div className="text-5xl font-bold text-primary mb-2">15%</div>
+                    <div className="text-sm text-muted-foreground">Commission Rate</div>
+                  </div>
+                  <CardTitle className="text-xl">$1,900+</CardTitle>
+                  <CardDescription className="text-base mt-2">
+                    For recovered funds $1,900 and above
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $2,500 recovered = $375 fee</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <DollarSign className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Example: $5,000 recovered = $750 fee</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="text-center">
+              <p className="text-xl text-primary font-semibold mb-6">No Charge if we fail to recover funds!</p>
+              <div className="bg-muted/50 rounded-lg p-6 max-w-3xl mx-auto">
+                <h3 className="font-semibold text-lg mb-3">What's Included:</h3>
+                <div className="grid md:grid-cols-2 gap-3 text-sm text-left">
+                  <div className="flex items-start gap-2">
+                    <Shield className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Complete claim assistance</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Shield className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Document preparation</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Shield className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Multi-state search coordination</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Shield className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span>Expert guidance throughout</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* What is Unclaimed Property */}
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
